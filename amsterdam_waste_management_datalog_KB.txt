@@ -1,0 +1,184 @@
+% Household packaging waste in Amsterdam
+% Source: https://www.amsterdam.nl/en/waste-recycling/sorting-your-waste/
+% We focus on paper, cardboard, glass food and drink packaging, and plastic. Deposit items are not included.
+% We assume each part has one material. The examples are made up.
+% If a condition is not given, we treat it as unknown.
+
+% 1. Example packages
+% CQ1 and CQ2: a clean and dry cardboard box with a removable plastic insert
+has_part(package1, box1).
+has_part(package1, insert1).
+material(box1, cardboard).
+material(insert1, plastic).
+part_type(box1, box).
+part_type(insert1, insert).
+condition(box1, clean).
+condition(box1, dry).
+detachable(box1, insert1).
+
+% CQ5: we do not know the condition of the box
+has_part(package2, box2).
+has_part(package2, insert2).
+material(box2, cardboard).
+material(insert2, plastic).
+part_type(box2, box).
+part_type(insert2, insert).
+detachable(box2, insert2).
+
+% CQ3: an empty glass jar with a plastic lid still on it
+has_part(package3, jar1).
+has_part(package3, lid1).
+material(jar1, glass).
+material(lid1, plastic).
+part_type(jar1, jar).
+part_type(lid1, lid).
+food_drink_container(jar1).
+empty(jar1).
+lid(lid1).
+attached(jar1, lid1).
+
+% CQ4: a wet cardboard box
+has_part(package4, box4).
+material(box4, cardboard).
+part_type(box4, box).
+condition(box4, wet).
+
+% CQ6: the box is dry, but we do not know if it is clean
+has_part(package5, box5).
+material(box5, cardboard).
+part_type(box5, box).
+condition(box5, dry).
+
+% A cardboard sleeve with a plastic tray that can be taken out
+has_part(package6, sleeve6).
+has_part(sleeve6, tray6).
+material(sleeve6, cardboard).
+material(tray6, plastic).
+part_type(sleeve6, sleeve).
+part_type(tray6, tray).
+condition(sleeve6, clean).
+condition(sleeve6, dry).
+detachable(sleeve6, tray6).
+
+% A package with a clean paper wrapper, a glass bottle and a dirty wrapper
+has_part(package7, wrapper7).
+has_part(package7, bottle7).
+has_part(package7, dirty_wrapper7).
+material(wrapper7, paper).
+material(bottle7, glass).
+material(dirty_wrapper7, paper).
+part_type(wrapper7, wrapper).
+part_type(bottle7, bottle).
+part_type(dirty_wrapper7, wrapper).
+condition(wrapper7, clean).
+condition(wrapper7, dry).
+condition(dirty_wrapper7, dirty).
+condition(dirty_wrapper7, dry).
+food_drink_container(bottle7).
+empty(bottle7).
+detachable(wrapper7, bottle7).
+
+% 2. Rules for packaging parts, materials and conditions
+packaging(?P) :- has_part(?P, ?X).
+packaging_part(?X) :- has_part(?P, ?X).
+component_of(?X, ?P) :- has_part(?P, ?X).
+component_of(?X, ?P) :- has_part(?P, ?Y), component_of(?X, ?Y).
+component_material(?P, ?M) :- component_of(?X, ?P), material(?X, ?M).
+multi_part_packaging(?P) :- component_of(?X, ?P), component_of(?Y, ?P), ?X != ?Y.
+mixed_material_packaging(?P) :- component_material(?P, ?M1), component_material(?P, ?M2), ?M1 != ?M2.
+known_material(?X) :- material(?X, ?M).
+cardboard_part(?X) :- packaging_part(?X), material(?X, cardboard).
+paper_part(?X) :- packaging_part(?X), material(?X, paper).
+paper_based_part(?X) :- cardboard_part(?X).
+paper_based_part(?X) :- paper_part(?X).
+plastic_part(?X) :- packaging_part(?X), material(?X, plastic).
+glass_part(?X) :- packaging_part(?X), material(?X, glass).
+cleanliness_known(?X) :- condition(?X, clean).
+cleanliness_known(?X) :- condition(?X, dirty).
+moisture_known(?X) :- condition(?X, dry).
+moisture_known(?X) :- condition(?X, wet).
+clean_dry_cardboard_part(?X) :- cardboard_part(?X), condition(?X, clean), condition(?X, dry).
+clean_dry_paper_part(?X) :- paper_part(?X), condition(?X, clean), condition(?X, dry).
+wet_cardboard_part(?X) :- cardboard_part(?X), condition(?X, wet).
+dirty_paper_based_part(?X) :- paper_based_part(?X), condition(?X, dirty).
+glass_food_drink_part(?X) :- glass_part(?X), food_drink_container(?X).
+empty_glass_food_jar(?X) :- glass_food_drink_part(?X), part_type(?X, jar), empty(?X).
+glass_food_drink_bottle(?X) :- glass_food_drink_part(?X), part_type(?X, bottle).
+
+% 3. Check for conflicting materials and conditions
+condition_conflict(?X, cleanliness) :- condition(?X, clean), condition(?X, dirty).
+condition_conflict(?X, moisture) :- condition(?X, dry), condition(?X, wet).
+material_conflict(?X) :- material(?X, ?M1), material(?X, ?M2), ?M1 != ?M2.
+invalid_part(?X) :- condition_conflict(?X, ?Category).
+invalid_part(?X) :- material_conflict(?X).
+valid_part(?X) :- packaging_part(?X), ~invalid_part(?X).
+cyclic_packaging(?X) :- component_of(?X, ?X).
+
+% 4. CQ1, CQ3 and CQ4: decide which bin to use and when a lid can stay on
+% Wet or dirty paper cannot go in the paper bin. We do not assign another bin here.
+not_paper_bin(?X) :- paper_based_part(?X), condition(?X, wet).
+not_paper_bin(?X) :- dirty_paper_based_part(?X).
+paper_eligible(?X) :- clean_dry_cardboard_part(?X), valid_part(?X).
+paper_eligible(?X) :- clean_dry_paper_part(?X), valid_part(?X).
+glass_eligible(?X) :- glass_food_drink_part(?X), valid_part(?X).
+keep_lid_on(?Jar, ?Lid) :- empty_glass_food_jar(?Jar), glass_eligible(?Jar), lid(?Lid), valid_part(?Lid), attached(?Jar, ?Lid), component_of(?Jar, ?P), component_of(?Lid, ?P).
+attached_lid_handled(?Lid) :- keep_lid_on(?Jar, ?Lid), valid_part(?Lid).
+residual_eligible(?X) :- plastic_part(?X), valid_part(?X), ~attached_lid_handled(?X).
+recommended_bin(?X, paper_bin) :- paper_eligible(?X).
+recommended_bin(?X, glass_bin) :- glass_eligible(?X).
+recommended_bin(?X, residual_bin) :- residual_eligible(?X).
+
+% 5. CQ2: check which removable parts need to go in different bins
+% Keep the order of the parts as given in the detachable facts.
+separate_parts(?P, ?X, ?Y) :- component_of(?X, ?P), component_of(?Y, ?P), detachable(?X, ?Y), recommended_bin(?X, ?B1), recommended_bin(?Y, ?B2), ?B1 != ?B2.
+
+% 6. CQ5 and CQ6: check what information is missing and which parts can still be sorted
+missing_information(?X, material_type) :- packaging_part(?X), ~known_material(?X).
+missing_information(?X, cleanliness) :- paper_based_part(?X), ~cleanliness_known(?X).
+missing_information(?X, moisture) :- paper_based_part(?X), ~moisture_known(?X).
+needs_information(?X, cleanliness) :- cardboard_part(?X), condition(?X, dry), missing_information(?X, cleanliness), valid_part(?X).
+package_advice(?P, ?X, ?Bin) :- component_of(?X, ?P), recommended_bin(?X, ?Bin).
+resolved_part(?X) :- recommended_bin(?X, ?Bin).
+resolved_part(?X) :- attached_lid_handled(?X).
+unresolved_part(?X) :- packaging_part(?X), ~resolved_part(?X).
+package_has_unresolved_part(?P) :- component_of(?X, ?P), unresolved_part(?X).
+fully_sortable_package(?P) :- packaging(?P), ~package_has_unresolved_part(?P), ~cyclic_packaging(?P).
+partially_sortable_package(?P) :- package_has_unresolved_part(?P), package_advice(?P, ?X, ?Bin).
+partial_answer(?P, ?X, ?Bin, ?Y) :- package_advice(?P, ?X, ?Bin), component_of(?Y, ?P), unresolved_part(?Y), missing_information(?Y, ?Field), ?X != ?Y.
+
+% 7. CQ7: explain why a bin is recommended or ruled out
+explanation(?X, paper_bin, clean_dry_cardboard) :- recommended_bin(?X, paper_bin), clean_dry_cardboard_part(?X).
+explanation(?X, paper_bin, clean_dry_paper) :- recommended_bin(?X, paper_bin), clean_dry_paper_part(?X).
+explanation(?X, residual_bin, plastic_packaging) :- recommended_bin(?X, residual_bin), plastic_part(?X).
+explanation(?X, glass_bin, glass_food_drink_packaging) :- recommended_bin(?X, glass_bin), glass_food_drink_part(?X).
+rejection_reason(?X, paper_bin, wet_cardboard) :- not_paper_bin(?X), wet_cardboard_part(?X).
+rejection_reason(?X, paper_bin, wet_paper) :- not_paper_bin(?X), paper_part(?X), condition(?X, wet).
+rejection_reason(?X, paper_bin, dirty_paper_based) :- not_paper_bin(?X), dirty_paper_based_part(?X).
+
+% 8. Check for conflicting results
+conflicting_recommendations(?X) :- recommended_bin(?X, ?B1), recommended_bin(?X, ?B2), ?B1 != ?B2.
+conflicting_paper_advice(?X) :- recommended_bin(?X, paper_bin), not_paper_bin(?X).
+validation_issue(?X, contradictory_condition) :- condition_conflict(?X, ?Category).
+validation_issue(?X, multiple_materials) :- material_conflict(?X).
+validation_issue(?X, cyclic_structure) :- cyclic_packaging(?X).
+validation_issue(?X, conflicting_bins) :- conflicting_recommendations(?X).
+validation_issue(?X, contradictory_paper_advice) :- conflicting_paper_advice(?X).
+
+% Export the results for the seven questions and the extra checks
+@export recommended_bin :- csv{resource="cq1_bins.csv"}.
+@export separate_parts :- csv{resource="cq2_separate.csv"}.
+@export keep_lid_on :- csv{resource="cq3_lids.csv"}.
+@export not_paper_bin :- csv{resource="cq4_not_paper.csv"}.
+@export package_advice :- csv{resource="cq5_package_advice.csv"}.
+@export needs_information :- csv{resource="cq6_missing_information.csv"}.
+@export explanation :- csv{resource="cq7_explanations.csv"}.
+@export partial_answer :- csv{resource="partial_answers.csv"}.
+@export missing_information :- csv{resource="missing_information.csv"}.
+@export fully_sortable_package :- csv{resource="fully_sortable.csv"}.
+@export partially_sortable_package :- csv{resource="partially_sortable.csv"}.
+@export component_of :- csv{resource="components.csv"}.
+@export mixed_material_packaging :- csv{resource="mixed_material.csv"}.
+@export multi_part_packaging :- csv{resource="multi_part.csv"}.
+@export glass_food_drink_bottle :- csv{resource="glass_bottles.csv"}.
+@export rejection_reason :- csv{resource="rejection_reasons.csv"}.
+@export validation_issue :- csv{resource="validation_issues.csv"}.
