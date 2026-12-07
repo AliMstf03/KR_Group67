@@ -1,0 +1,1705 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://example.org/kr2026/amsterdam-waste#"
+     xml:base="https://example.org/kr2026/amsterdam-waste"
+     xmlns:aw="https://example.org/kr2026/amsterdam-waste#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="https://example.org/kr2026/amsterdam-waste"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#detachableFrom -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#detachableFrom">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#forPackage -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#forPackage">
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasAdvice -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasAdvice">
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasAttachedLid -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasAttachedLid">
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#LidPart"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasComponentMaterial -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasComponentMaterial">
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#Material"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#hasPart"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#hasMaterial"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasCondition -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasCondition">
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#Condition"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasDetachmentStatus -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasDetachmentStatus">
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#DetachmentStatus"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasFirstPart -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasFirstPart">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/kr2026/amsterdam-waste#involvesPart"/>
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasInformationState -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasInformationState">
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#InformationState"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasLoosePart -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasLoosePart">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/kr2026/amsterdam-waste#hasPart"/>
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasMaterial -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasMaterial">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#Material"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasPart -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasPart">
+        <owl:inverseOf rdf:resource="https://example.org/kr2026/amsterdam-waste#partOf"/>
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasReason -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasReason">
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#hasSecondPart -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#hasSecondPart">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/kr2026/amsterdam-waste#involvesPart"/>
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#involvesPart -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#involvesPart">
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#partOf -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#partOf">
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#recommendedBin -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/kr2026/amsterdam-waste#recommendedBin">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:range rdf:resource="https://example.org/kr2026/amsterdam-waste#WasteBin"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Advice -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#AdviceReason -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#BottlePart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#BottlePart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#BoxPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#BoxPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CardboardPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#CardboardPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasMaterial"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Cardboard"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CleanDryCardboardPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#CleanDryCardboardPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CardboardPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#DryPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAdvice"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#UsePaperBin"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasReason"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanDryCardboardRule"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CleanDryPaperPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#CleanDryPaperPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#DryPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PaperPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAdvice"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#UsePaperBin"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasReason"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanDryPaperRule"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CleanPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#CleanPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasCondition"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Clean"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <owl:disjointWith rdf:resource="https://example.org/kr2026/amsterdam-waste#DirtyPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CleanlinessKnownPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#CleanlinessKnownPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanPart"/>
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#DirtyPart"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <owl:disjointWith rdf:resource="https://example.org/kr2026/amsterdam-waste#CleanlinessNotRecordedPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CleanlinessNotRecordedPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#CleanlinessNotRecordedPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasInformationState"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanlinessNotRecorded"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Condition -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#Condition"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#ConditionRecordedPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#ConditionRecordedPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasCondition"/>
+                        <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#DetachablePaperPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#DetachablePaperPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PaperEligible"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#detachableFrom"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#PlasticPart"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#DetachmentStatus -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#DetachmentStatus"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#DirtyPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#DirtyPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasCondition"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Dirty"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#DryPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#DryPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasCondition"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Dry"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <owl:disjointWith rdf:resource="https://example.org/kr2026/amsterdam-waste#WetPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#EmptyGlassFoodJar -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#EmptyGlassFoodJar">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#EmptyPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#JarPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#EmptyPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#EmptyPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#FoodDrinkContainerPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#FoodDrinkContainerPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#GlassBinRecommendedPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#GlassBinRecommendedPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#recommendedBin"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#glassBin"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#GlassEligible -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#GlassEligible">
+        <owl:equivalentClass rdf:resource="https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkPart"/>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAdvice"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#UseGlassBin"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasReason"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkRule"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#recommendedBin"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#glassBin"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkBottle -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkBottle">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#BottlePart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#FoodDrinkContainerPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#GlassPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#GlassPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#GlassPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasMaterial"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Glass"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#InformationState -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#InformationState"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#InsertPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#InsertPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#JarPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#JarPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#JarWithAttachedLid -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#JarWithAttachedLid">
+        <owl:equivalentClass rdf:resource="https://example.org/kr2026/amsterdam-waste#MayKeepLidOnGlass"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#EmptyGlassFoodJar"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAttachedLid"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#LidPart"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#LidPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#LidPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Material -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#Material"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#MayKeepLidOnGlass -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#MayKeepLidOnGlass">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAdvice"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#LeaveLidOn"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasReason"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#GlassLidRule"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#MixedPaperPlasticPackaging -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#MixedPaperPlasticPackaging">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasPart"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#PaperEligible"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasPart"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#PlasticPart"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#MultiPartPackaging -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#MultiPartPackaging">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasPart"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#NeedsCleanlinessCheck -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#NeedsCleanlinessCheck">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CardboardPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanlinessNotRecordedPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#DryPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAdvice"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CheckCleanliness"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasReason"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#MissingCleanlinessRule"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#NotPaperEligible -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#NotPaperEligible">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#Thing"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:complementOf>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#recommendedBin"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#paperBin"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:complementOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://example.org/kr2026/amsterdam-waste#PaperEligible"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#PackagedPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#PackagedPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#partOf"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Packaging -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#Packaging">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasPart"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#PackagingPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#PaperBinRecommendedPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#PaperBinRecommendedPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#recommendedBin"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#paperBin"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#PaperEligible -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#PaperEligible">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanDryCardboardPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CleanDryPaperPart"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#Thing"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#recommendedBin"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#paperBin"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#PaperPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#PaperPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasMaterial"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Paper"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#PlasticInsertBesidePaper -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#PlasticInsertBesidePaper">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PlasticPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#detachableFrom"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#PaperEligible"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#PlasticPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#PlasticPart">
+        <owl:equivalentClass rdf:resource="https://example.org/kr2026/amsterdam-waste#ResidualEligible"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasMaterial"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Plastic"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAdvice"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#UseResidualBin"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasReason"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PlasticPackagingRule"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#RecommendedSeparationAction -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#RecommendedSeparationAction">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#forPackage"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#MixedPaperPlasticPackaging"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasDetachmentStatus"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Detachable"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasFirstPart"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#DetachablePaperPart"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasSecondPart"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#PlasticInsertBesidePaper"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAdvice"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#SeparateIntoDifferentBins"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasReason"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#SeparationRule"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#ResidualBinRecommendedPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#ResidualBinRecommendedPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#recommendedBin"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#residualBin"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#ResidualEligible -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#ResidualEligible">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#recommendedBin"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#residualBin"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#SeparationAction -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#TrayPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#TrayPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#TwoPartPackaging -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#TwoPartPackaging">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasPart"/>
+                        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
+                        <owl:onClass rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#UnclassifiedPackagingPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#UnclassifiedPackagingPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#WasteBin -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#WasteBin"/>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#WetCardboardPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#WetCardboardPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#CardboardPart"/>
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#WetPart"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#NotPaperEligible"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasAdvice"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#AvoidPaperBin"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasReason"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#WetCardboardRule"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#WetPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#WetPart">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasCondition"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Wet"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#WrapperPart -->
+
+    <owl:Class rdf:about="https://example.org/kr2026/amsterdam-waste#WrapperPart">
+        <rdfs:subClassOf rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#AvoidPaperBin -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#AvoidPaperBin">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Cardboard -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Cardboard">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Material"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CheckCleanliness -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#CheckCleanliness">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Clean -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Clean">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Condition"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CleanDryCardboardRule -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#CleanDryCardboardRule">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CleanDryPaperRule -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#CleanDryPaperRule">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#CleanlinessNotRecorded -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#CleanlinessNotRecorded">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#InformationState"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Detachable -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Detachable">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#DetachmentStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Dirty -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Dirty">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Condition"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Dry -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Dry">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Condition"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Glass -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Glass">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Material"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkRule -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#GlassFoodDrinkRule">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#GlassLidRule -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#GlassLidRule">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#LeaveLidOn -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#LeaveLidOn">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#MissingCleanlinessRule -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#MissingCleanlinessRule">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Paper -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Paper">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Material"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Plastic -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Plastic">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Material"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#PlasticPackagingRule -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#PlasticPackagingRule">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#SeparateIntoDifferentBins -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#SeparateIntoDifferentBins">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#SeparationRule -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#SeparationRule">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#UseGlassBin -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#UseGlassBin">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#UsePaperBin -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#UsePaperBin">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#UseResidualBin -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#UseResidualBin">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Advice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#Wet -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#Wet">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Condition"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#WetCardboardRule -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#WetCardboardRule">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#AdviceReason"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#box1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#box1">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#BoxPart"/>
+        <owl:differentFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#insert1"/>
+        <detachableFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#insert1"/>
+        <hasCondition rdf:resource="https://example.org/kr2026/amsterdam-waste#Clean"/>
+        <hasCondition rdf:resource="https://example.org/kr2026/amsterdam-waste#Dry"/>
+        <hasMaterial rdf:resource="https://example.org/kr2026/amsterdam-waste#Cardboard"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#box2 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#box2">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#BoxPart"/>
+        <owl:differentFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#insert2"/>
+        <detachableFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#insert2"/>
+        <hasMaterial rdf:resource="https://example.org/kr2026/amsterdam-waste#Cardboard"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#box4 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#box4">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#BoxPart"/>
+        <hasCondition rdf:resource="https://example.org/kr2026/amsterdam-waste#Wet"/>
+        <hasMaterial rdf:resource="https://example.org/kr2026/amsterdam-waste#Cardboard"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#box5 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#box5">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#BoxPart"/>
+        <hasCondition rdf:resource="https://example.org/kr2026/amsterdam-waste#Dry"/>
+        <hasInformationState rdf:resource="https://example.org/kr2026/amsterdam-waste#CleanlinessNotRecorded"/>
+        <hasMaterial rdf:resource="https://example.org/kr2026/amsterdam-waste#Cardboard"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#glassBin -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#glassBin">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#WasteBin"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#insert1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#insert1">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#InsertPart"/>
+        <hasMaterial rdf:resource="https://example.org/kr2026/amsterdam-waste#Plastic"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#insert2 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#insert2">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#InsertPart"/>
+        <hasMaterial rdf:resource="https://example.org/kr2026/amsterdam-waste#Plastic"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#jar1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#jar1">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#EmptyPart"/>
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#FoodDrinkContainerPart"/>
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#JarPart"/>
+        <owl:differentFrom rdf:resource="https://example.org/kr2026/amsterdam-waste#lid1"/>
+        <hasAttachedLid rdf:resource="https://example.org/kr2026/amsterdam-waste#lid1"/>
+        <hasMaterial rdf:resource="https://example.org/kr2026/amsterdam-waste#Glass"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#lid1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#lid1">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#LidPart"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#package1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#package1">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+        <rdf:type>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/kr2026/amsterdam-waste#hasPart"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/kr2026/amsterdam-waste#PackagingPart"/>
+            </owl:Restriction>
+        </rdf:type>
+        <hasPart rdf:resource="https://example.org/kr2026/amsterdam-waste#box1"/>
+        <hasPart rdf:resource="https://example.org/kr2026/amsterdam-waste#insert1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#package2 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#package2">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+        <hasPart rdf:resource="https://example.org/kr2026/amsterdam-waste#box2"/>
+        <hasPart rdf:resource="https://example.org/kr2026/amsterdam-waste#insert2"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#package3 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#package3">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+        <hasPart rdf:resource="https://example.org/kr2026/amsterdam-waste#jar1"/>
+        <hasPart rdf:resource="https://example.org/kr2026/amsterdam-waste#lid1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#package4 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#package4">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+        <hasPart rdf:resource="https://example.org/kr2026/amsterdam-waste#box4"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#package5 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#package5">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#Packaging"/>
+        <hasPart rdf:resource="https://example.org/kr2026/amsterdam-waste#box5"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#paperBin -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#paperBin">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#WasteBin"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#residualBin -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#residualBin">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#WasteBin"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/kr2026/amsterdam-waste#separation1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/kr2026/amsterdam-waste#separation1">
+        <rdf:type rdf:resource="https://example.org/kr2026/amsterdam-waste#SeparationAction"/>
+        <forPackage rdf:resource="https://example.org/kr2026/amsterdam-waste#package1"/>
+        <hasDetachmentStatus rdf:resource="https://example.org/kr2026/amsterdam-waste#Detachable"/>
+        <hasFirstPart rdf:resource="https://example.org/kr2026/amsterdam-waste#box1"/>
+        <hasSecondPart rdf:resource="https://example.org/kr2026/amsterdam-waste#insert1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#NotPaperEligible"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#PaperEligible"/>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Nothing"/>
+    </owl:Class>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Cardboard"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Glass"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Paper"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Plastic"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Clean"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Dirty"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Dry"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#Wet"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#glassBin"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#paperBin"/>
+            <rdf:Description rdf:about="https://example.org/kr2026/amsterdam-waste#residualBin"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
